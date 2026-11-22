@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Library Manager</string>
+    <string name="currency">ETB</string>
+
+    <!-- navigation / titles -->
+    <string name="nav_home">Home</string>
+    <string name="nav_books">Books</string>
+    <string name="nav_manage">Manage</string>
+    <string name="nav_my_books">My Books</string>
+    <string name="nav_profile">Profile</string>
+    <string name="title_categories">Categories</string>
+    <string name="title_authors">Authors</string>
+    <string name="title_publishers">Publishers</string>
+    <string name="title_members">Members</string>
+    <string name="title_borrowings">Borrowing</string>
+    <string name="title_issue">Issue Book</string>
+    <string name="title_returns">Returns</string>
+    <string name="title_fines">Fines</string>
+    <string name="title_history">Borrowing History</string>
+    <string name="title_reports">Reports</string>
+    <string name="title_staff">Staff Accounts</string>
+    <string name="title_settings">System Settings</string>
+    <string name="title_book_details">Book Details</string>
+    <string name="title_add_book">Add Book</string>
+    <string name="title_edit_book">Edit Book</string>
+    <string name="title_add_member">Register Member</string>
+    <string name="title_edit_member">Edit Member</string>
+
+    <!-- common -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_add">Add</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_back">Back</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_search">Search</string>
+    <string name="action_logout">Log out</string>
+    <string name="action_ok">OK</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_clear">Clear</string>
+    <string name="cd_toggle_password">Show or hide password</string>
+    <string name="cd_add">Add</string>
+    <string name="cd_cover">Book cover</string>
+    <string name="all">All</string>
+    <string name="loading">Loading…</string>
+    <string name="none">None</string>
+
+    <!-- auth -->
+    <string name="login_title">Welcome!</string>
+    <string name="login_subtitle">Sign in to your library account</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="remember_me">Remember me</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="login">Log in</string>
+    <string name="register">Create account</string>
+    <string name="no_account">New here? Create an account</string>
+    <string name="have_account">Already have an account? Log in</string>
+    <string name="register_title">Join the library</string>
+    <string name="register_subtitle">Register as a library member</string>
+    <string name="full_name">Full name</string>
+    <string name="student_id">Student / staff ID</string>
+    <string name="phone">Phone</string>
+    <string name="forgot_title">Reset password</string>
+    <string name="forgot_subtitle">Enter your email to get a reset code</string>
+    <string name="send_code">Send reset code</string>
+    <string name="reset_code">Reset code</string>
+    <string name="new_password">New password</string>
+    <string name="reset_password">Reset password</string>
+    <string name="session_expired">Your session has expired. Please log in again.</string>
+    <string name="logged_out">You have been logged out.</string>
+
+    <!-- validation / errors -->
+    <string name="err_required">This field is required</string>
+    <string name="err_email">Enter a valid email address</string>
+    <string name="err_password_strength">Use at least 8 characters with letters and numbers</string>
+    <string name="err_password_match">Passwords do not match</string>
+    <string name="err_isbn">Enter a valid ISBN-10 or ISBN-13</string>
+    <string name="err_year">Enter a valid publication year</string>
+    <string name="err_copies">Enter a positive number of copies</string>
+    <string name="err_amount">Enter a valid amount</string>
+    <string name="err_date_future">The return date must be after today</string>
+    <string name="err_unknown">Something went wrong. Please try again.</string>
+    <string name="err_network">Cannot reach the server. Check your internet connection and make sure XAMPP (Apache and MySQL) is running.</string>
+    <string name="err_server">The server returned an unexpected response.</string>
+    <string name="err_forbidden">You do not have permission to do that.</string>
+    <string name="offline_catalog">Offline – showing the saved catalog</string>
+
+    <!-- dashboard -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="role_admin">Administrator</string>
+    <string name="role_librarian">Librarian</string>
+    <string name="role_member">Library member</string>
+    <string name="stat_total_books">Total books</string>
+    <string name="stat_available">Available</string>
+    <string name="stat_borrowed">Borrowed</string>
+    <string name="stat_overdue">Overdue</string>
+    <string name="stat_members">Members</string>
+    <string name="stat_outstanding">Outstanding fines</string>
+    <string name="stat_collected">Collected fines</string>
+    <string name="stat_my_borrowed">My borrowed books</string>
+    <string name="stat_my_fines">My fines</string>
+    <string name="section_quick_actions">Quick actions</string>
+    <string name="section_recent">Recent borrowing</string>
+    <string name="section_overdue">Overdue books</string>
+    <string name="section_popular">Popular books</string>
+    <string name="empty_recent">No borrowing activity yet</string>
+    <string name="empty_overdue">Nothing is overdue 🎉</string>
+    <string name="empty_popular">No popular books yet</string>
+    <string name="search_books_hint">Search books, authors, ISBN…</string>
+
+    <!-- books -->
+    <string name="empty_books_title">No books found</string>
+    <string name="empty_books_sub">Try a different search or category.</string>
+    <string name="available_n">%1$d available</string>
+    <string name="unavailable">Unavailable</string>
+    <string name="by_author">by %1$s</string>
+    <string name="book_title">Title</string>
+    <string name="book_isbn">ISBN</string>
+    <string name="book_year">Publication year</string>
+    <string name="book_edition">Edition</string>
+    <string name="book_description">Description</string>
+    <string name="book_copies">Total copies</string>
+    <string name="book_category">Category</string>
+    <string name="book_publisher">Publisher</string>
+    <string name="book_authors">Authors</string>
+    <string name="pick_authors">Select authors</string>
+    <string name="pick_cover">Choose cover image</string>
+    <string name="pick_file">Attach book file (PDF, PPTX, DOCX, PY, CPP …)</string>
+    <string name="file_selected">File selected: %1$s</string>
+    <string name="cover_selected">Cover selected</string>
+    <string name="open_file">Open book file</string>
+    <string name="downloading">Downloading…</string>
+    <string name="no_viewer">No app installed that can open this file type.</string>
+    <string name="delete_book_title">Delete this book?</string>
+    <string name="delete_book_text">This also removes its file and cover. This cannot be undone.</string>
+    <string name="book_saved">Book saved</string>
+    <string name="book_deleted">Book deleted</string>
+    <string name="copies_summary">%1$d total · %2$d available · %3$d borrowed</string>
+
+    <!-- simple CRUD -->
+    <string name="name">Name</string>
+    <string name="description">Description</string>
+    <string name="biography">Biography</string>
+    <string name="address">Address</string>
+    <string name="books_count">%1$d books</string>
+    <string name="empty_items_title">Nothing here yet</string>
+    <string name="empty_items_sub">Tap + to add the first one.</string>
+    <string name="confirm_delete_title">Delete this record?</string>
+    <string name="confirm_delete_text">This action cannot be undone.</string>
+    <string name="saved">Saved successfully</string>
+    <string name="deleted">Deleted successfully</string>
+
+    <!-- members -->
+    <string name="search_members_hint">Search by name, ID, email…</string>
+    <string name="department">Department</string>
+    <string name="status">Status</string>
+    <string name="empty_members_title">No members found</string>
+    <string name="member_active">Active</string>
+    <string name="member_suspended">Suspended</string>
+    <string name="member_expired">Expired</string>
+    <string name="member_borrowed_n">%1$d borrowed</string>
+    <string name="initial_password">Initial password</string>
+    <string name="optional_new_password">New password (leave empty to keep)</string>
+
+    <!-- borrowing / returns / history -->
+    <string name="filter_active">Active</string>
+    <string name="filter_issued">On loan</string>
+    <string name="filter_overdue">Overdue</string>
+    <string name="filter_returned">Returned</string>
+    <string name="search_borrowings_hint">Search book or member…</string>
+    <string name="empty_borrowings_title">No borrowing records</string>
+    <string name="issue_member">Member</string>
+    <string name="issue_book">Book</string>
+    <string name="issue_due_date">Expected return date</string>
+    <string name="issue_notes">Notes (optional)</string>
+    <string name="select_member">Select a member</string>
+    <string name="select_book">Select an available book</string>
+    <string name="issue_action">Issue book</string>
+    <string name="issue_success">Book issued successfully</string>
+    <string name="issued_on">Issued %1$s</string>
+    <string name="due_on">Due %1$s</string>
+    <string name="returned_on">Returned %1$s</string>
+    <string name="overdue_days_n">%1$d days overdue</string>
+    <string name="return_action">Return</string>
+    <string name="return_confirm_title">Process return?</string>
+    <string name="return_confirm_text">Mark “%1$s” as returned by %2$s?</string>
+    <string name="status_issued">On loan</string>
+    <string name="status_overdue">Overdue</string>
+    <string name="status_returned">Returned</string>
+    <string name="empty_returns">No books are waiting to be returned</string>
+    <string name="current_books">Currently borrowed</string>
+    <string name="previous_books">Previously borrowed</string>
+    <string name="fine_label">Fine %1$s</string>
+
+    <!-- fines -->
+    <string name="fines_unpaid">Unpaid</string>
+    <string name="fines_paid">Paid</string>
+    <string name="fine_balance">Balance %1$s</string>
+    <string name="fine_amount_line">%1$s overdue days × %2$s = %3$s</string>
+    <string name="record_payment">Record payment</string>
+    <string name="payment_amount">Amount</string>
+    <string name="payment_method">Method</string>
+    <string name="empty_fines_title">No fines</string>
+    <string name="empty_fines_sub">Nothing to show for this filter.</string>
+    <string name="search_fines_hint">Search member or book…</string>
+    <string name="pay_online">Pay online</string>
+    <string name="payment_started">Complete the payment in the browser, then come back to the app.</string>
+    <string name="payment_success">Payment received. Thank you!</string>
+    <string name="payment_failed">The payment was not completed.</string>
+    <string name="fine_status_unpaid">Unpaid</string>
+    <string name="fine_status_partial">Partly paid</string>
+    <string name="fine_status_paid">Paid</string>
+
+    <!-- reports -->
+    <string name="report_from">From</string>
+    <string name="report_to">To</string>
+    <string name="report_apply">Apply filters</string>
+    <string name="report_clear">Clear</string>
+    <string name="report_category">Category</string>
+    <string name="report_by_category">Borrowings by category</string>
+    <string name="report_by_day">Daily borrowing activity</string>
+    <string name="report_activities">Borrowing activities</string>
+    <string name="report_returned">Returned books</string>
+    <string name="report_unpaid">Unpaid fines</string>
+    <string name="report_collected">Collected fines</string>
+    <string name="report_no_data">No data for these filters</string>
+
+    <!-- profile / staff / settings -->
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_change_password">Change password</string>
+    <string name="current_password">Current password</string>
+    <string name="profile_saved">Profile updated</string>
+    <string name="password_changed">Password changed. Please log in again.</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="staff_role">Role</string>
+    <string name="staff_add">Add staff</string>
+    <string name="staff_disabled">Disabled</string>
+    <string name="setting_fine_rate">Daily fine rate</string>
+    <string name="setting_loan_days">Default loan period (days)</string>
+    <string name="setting_max_books">Max books per member</string>
+    <string name="setting_fine_block">Block borrowing when unpaid fines reach</string>
+
+    <!-- manage hub -->
+    <string name="manage_catalog">Catalog</string>
+    <string name="manage_circulation">Circulation</string>
+    <string name="manage_admin">Administration</string>
+</resources>

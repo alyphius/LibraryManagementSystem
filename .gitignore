@@ -1,0 +1,26 @@
+# Android Studio and Gradle
+.gradle/
+**/.gradle/
+.idea/
+**/.idea/
+.kotlin/
+**/.kotlin/
+**/build/
+
+# Local configuration
+local.properties
+**/local.properties
+
+# Keep example configuration
+!local.properties.example
+!**/local.properties.example
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.p12
+library_management_system.sql

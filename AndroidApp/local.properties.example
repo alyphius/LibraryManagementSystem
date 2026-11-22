@@ -1,0 +1,7 @@
+## Copy these lines INTO your local.properties (Android Studio creates that file with sdk.dir).
+## Android Emulator -> XAMPP on your PC:
+LMS_BASE_URL=http://10.0.2.2/LibraryAPI/
+## Real phone on the same Wi-Fi: use your PC's IPv4 address AND add that address to
+## app/src/main/res/xml/network_security_config.xml, e.g.
+## LMS_BASE_URL=http://192.168.1.20/LibraryAPI/
+## Production: use HTTPS, e.g. LMS_BASE_URL=https://library.example.com/LibraryAPI/

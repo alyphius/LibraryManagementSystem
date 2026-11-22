@@ -1,0 +1,32 @@
+package com.workineh.librarymanagement.navigation
+
+object Routes {
+    const val LOGIN = "login"
+    const val REGISTER = "register"
+    const val FORGOT = "forgot"
+    const val HOME = "home"
+    const val BOOKS = "books"
+    const val BOOK = "book/{id}"
+    const val BOOK_FORM = "book_form/{id}"
+    const val MANAGE = "manage"
+    const val MY_BOOKS = "my_books"
+    const val PROFILE = "profile"
+    const val CATEGORIES = "categories"
+    const val AUTHORS = "authors"
+    const val PUBLISHERS = "publishers"
+    const val MEMBERS = "members"
+    const val MEMBER_FORM = "member_form/{id}"
+    const val MEMBER_HISTORY = "member_history/{id}/{name}"
+    const val BORROWINGS = "borrowings"
+    const val ISSUE = "issue"
+    const val RETURNS = "returns"
+    const val FINES = "fines"
+    const val REPORTS = "reports"
+    const val STAFF = "staff"
+    const val SETTINGS = "settings"
+
+    fun book(id: Int) = "book/$id"
+    fun bookForm(id: Int) = "book_form/$id"
+    fun memberForm(id: Int) = "member_form/$id"
+    fun memberHistory(id: Int, name: String) = "member_history/$id/${android.net.Uri.encode(name)}"
+}

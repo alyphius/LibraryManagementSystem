@@ -1,0 +1,2 @@
+# Book files are delivered only through the authenticated GET /books/{id}/download endpoint.
+Require all denied

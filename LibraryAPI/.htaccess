@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+# Never serve source / config folders
+RewriteRule ^(config|models|controllers|middleware|utils|routes|tools)/ - [F,L]
+# Pass the Authorization header through to PHP (needed on XAMPP/Apache)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+# Send everything that is not a real file to the front controller
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
