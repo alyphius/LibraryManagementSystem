@@ -12,11 +12,13 @@ LibraryManagementSystem/
 1. Start **Apache** and **MySQL** in the XAMPP Control Panel.
 2. Copy the `LibraryAPI` folder to `C:\xampp\htdocs\LibraryAPI`.
 3. Open http://localhost/phpmyadmin → **Import** → choose `database/library_management_system.sql` → Go
-   (creates the `library_management_system` database, 14 tables, sample data).
+   (creates the `library_management_system` database, 16 tables, sample data).
 4. **Copy the book files** so the sample books can be opened (adjust the source path if needed):
    ```bat
    mkdir C:\xampp\htdocs\LibraryAPI\uploads\books
-   copy "C:\Users\ITLab5\Desktop\allfiles\*.*" C:\xampp\htdocs\LibraryAPI\uploads\books\
+   mkdir C:\xampp\htdocs\LibraryAPI\uploads\profiles
+   mkdir C:\xampp\htdocs\LibraryAPI\uploads\covers
+   copy "your path where is your books, profiles, and covers*.*" C:\xampp\htdocs\LibraryAPI\uploads\books\
    ```
    File names must match: `Programming.pdf`, `Python Programming.pdf`, `Networking.pdf`, `Database Systems.pdf`,
    `Software Engineering.pdf`, `Mathematics.pdf`, `Artificial Intelligence.pdf`.
@@ -36,18 +38,7 @@ If URLs return 404, enable `mod_rewrite` and set `AllowOverride All` for htdocs 
    and add that IP in `app/src/main/res/xml/network_security_config.xml` (HTTP is allowed **only** for 10.0.2.2/localhost/127.0.0.1).
    Production: use an `https://` URL.
 3. Run ▶. Package: `com.workineh.librarymanagement`. minSdk 24, target/compile SDK 35.
-
-## 3. Sample accounts — CHANGE BEFORE ANY REAL USE
-| Role | Email | Password |
-|---|---|---|
-| Administrator | admin@library.test | Admin@12345 |
-| Librarian | librarian@library.test | Librarian@12345 |
-| Member | member1@library.test (also member2, member3) | Member@12345 |
-
-Change them: log in → *Profile → Change password*, or administrators can reset staff passwords in *Manage → Staff Accounts*
-and librarians can set member passwords in *Members → Edit*. From the command line:
-`php tools/hash_password.php "NewPass123"` then
-`UPDATE users SET password_hash='<hash>' WHERE email='admin@library.test';`
+ 
 
 ## 4. Roles (enforced on the PHP server — 401 missing/invalid token, 403 wrong role)
 * **Administrator**: everything, plus staff accounts and system settings (fine rate, loan days, limits).
