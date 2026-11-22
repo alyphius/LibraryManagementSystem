@@ -38,7 +38,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 // PREMIUM COLOR PALETTE
 // ---------------------------------------------------------
 
-private val ProfileWhite = Color(0xFFF5F9FF)
+private val ProfileWhite = Color(0xFFFFFFFF)
 private val ProfileCard = Color.White
 private val ProfileBlue = Color(0xFF3157D5)
 private val ProfileLavender = Color(0xFF8064D9)
@@ -76,7 +76,7 @@ fun ProfileScreen(container: AppContainer) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(ProfileWhite)
+                .background(MaterialTheme.colorScheme.background)
         ) {
             val p = ui.profile
 
@@ -528,7 +528,7 @@ fun StaffScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(ProfileWhite)
+                .background(MaterialTheme.colorScheme.background)
         ) {
             when {
                 ui.loading -> {
@@ -835,7 +835,7 @@ fun SettingsScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(ProfileWhite)
+                .background(MaterialTheme.colorScheme.background)
         ) {
             when (val s = state) {
                 is Load.Loading -> {

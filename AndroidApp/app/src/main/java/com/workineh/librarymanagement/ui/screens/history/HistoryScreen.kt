@@ -81,7 +81,7 @@ fun HistoryScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.White.copy(alpha = 0.65f))
+                    .background(Color.White.copy(alpha = 0.35f))
             )
 
             // EXISTING HISTORY CONTENT

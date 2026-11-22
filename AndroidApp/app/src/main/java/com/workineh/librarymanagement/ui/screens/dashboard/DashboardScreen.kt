@@ -261,7 +261,7 @@ fun DashboardScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(160.dp)
+                            .height(100.dp)
                             .clip(RoundedCornerShape(22.dp))
                     ) {
 
@@ -305,7 +305,7 @@ fun DashboardScreen(
 
                             Column {
                                 Text(
-                                    "LIBRARY MANAGEMENT",
+                                    "LIBRARY",
                                     color = Color.White,
                                     fontWeight = FontWeight.ExtraBold,
                                     style = MaterialTheme.typography.titleMedium
