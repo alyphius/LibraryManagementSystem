@@ -24,3 +24,13 @@ local.properties
 *.pem
 *.p12
 library_management_system.sql
+# Exclude uploaded user files
+LibraryAPI/uploads/books/*
+LibraryAPI/uploads/covers/*
+LibraryAPI/uploads/profiles/*
+
+# Keep security files and empty folder placeholders
+!LibraryAPI/uploads/books/.htaccess
+!LibraryAPI/uploads/covers/.gitkeep
+!LibraryAPI/uploads/covers/.htaccess
+!LibraryAPI/uploads/profiles/.htaccess
