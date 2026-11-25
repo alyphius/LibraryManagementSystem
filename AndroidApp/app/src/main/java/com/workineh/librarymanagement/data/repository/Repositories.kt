@@ -128,6 +128,13 @@ class LibraryRepository(private val api: ApiService) {
     suspend fun deleteMember(id: Int) = safeApi { api.deleteMember(id) }
     suspend fun departments() = safeApi { api.departments() }
 
+    suspend fun createDepartment(name: String) =
+        safeApi {
+            api.createDepartment(
+                mapOf("name" to name.trim())
+            )
+        }
+
     suspend fun borrowings(status: String, search: String, memberId: Int, page: Int) =
         safeApi { api.borrowings(mapOf("status" to status, "search" to search, "member_id" to memberId.takeIf { it > 0 }, "page" to page, "per_page" to 20).queryMap()) }
     suspend fun issue(bookId: Int, memberId: Int, dueDate: String, notes: String) =

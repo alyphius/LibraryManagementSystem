@@ -1,5 +1,5 @@
 package com.workineh.librarymanagement.ui.components
-
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -155,14 +155,54 @@ fun StatusChip(text: String, color: Color, modifier: Modifier = Modifier) {
     }
 }
 
+
 @Composable
-fun FilterChips(options: List<Pair<String, String>>, selected: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
-    LazyRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
+fun FilterChips(
+    options: List<Pair<String, String>>,
+    selected: String,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    LazyRow(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp)
+    ) {
         items(options) { (key, label) ->
-            FilterChip(selected = key == selected, onClick = { onSelect(key) }, label = { Text(label) }, shape = RoundedCornerShape(50))
+
+            val isSelected = key == selected
+
+            FilterChip(
+                selected = isSelected,
+                onClick = { onSelect(key) },
+                label = {
+                    Text(
+                        text = label,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isSelected)
+                            Color.White
+                        else
+                            Color(0xFF174EA6)
+                    )
+                },
+                shape = RoundedCornerShape(50.dp),
+                colors = FilterChipDefaults.filterChipColors(
+                    containerColor = Color(0xFFE3ECFF),
+                    labelColor = Color(0xFF174EA6),
+                    selectedContainerColor = Color(0xFF2457C5),
+                    selectedLabelColor = Color.White
+                ),
+                border = FilterChipDefaults.filterChipBorder(
+                    enabled = true,
+                    selected = isSelected,
+                    borderColor = Color(0xFF9BB9ED),
+                    selectedBorderColor = Color(0xFF2457C5)
+                )
+            )
         }
     }
 }
+
 
 @Composable
 fun BookCover(path: String?, modifier: Modifier = Modifier, size: Dp = 64.dp) {

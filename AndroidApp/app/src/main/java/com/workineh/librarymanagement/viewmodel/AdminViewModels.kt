@@ -318,14 +318,105 @@ class ProfileViewModel(c: AppContainer) : BaseVM(c) {
 
     fun setTheme(mode: String) { viewModelScope.launch { container.session.setTheme(mode) } }
 
-    fun save(name: String, phone: String, address: String, departmentId: Int) {
-        if (name.isBlank()) { _ui.update { it.copy(errors = mapOf("full_name" to str(R.string.err_required))) }; return }
+    fun save(
+        name: String,
+        phone: String,
+        address: String,
+        departmentId: Int,
+        newDepartmentName: String = ""
+    ) {
+        if (name.isBlank()) {
+            _ui.update {
+                it.copy(errors = mapOf("full_name" to str(R.string.err_required)))
+            }
+            return
+        }
+
+        if (departmentId == -1 && newDepartmentName.isBlank()) {
+            fail("your department")
+            return
+        }
+
         viewModelScope.launch {
-            _ui.update { it.copy(saving = true, errors = emptyMap()) }
-            val body = mapOf("full_name" to name.trim(), "phone" to phone.trim(), "address" to address.trim(), "department_id" to departmentId.takeIf { it > 0 })
-            when (val r = container.authRepository.updateProfile(body)) {
-                is ApiResult.Success -> { _ui.update { it.copy(saving = false, profile = r.data) }; ok(str(R.string.profile_saved)) }
-                is ApiResult.Error -> { _ui.update { it.copy(saving = false, errors = r.errors ?: emptyMap()) }; fail(r.message) }
+            _ui.update {
+                it.copy(saving = true, errors = emptyMap())
+            }
+
+            var finalDepartmentId = departmentId
+
+            // Create a department if Other was selected.
+            if (departmentId == -1) {
+                val departmentName = newDepartmentName.trim()
+
+                when (val result = lib.createDepartment(departmentName)) {
+                    is ApiResult.Success -> {
+                        val departments = result.data
+
+                        _ui.update {
+                            it.copy(departments = departments)
+                        }
+
+                        finalDepartmentId = departments.firstOrNull {
+                            it.name.equals(departmentName, ignoreCase = true)
+                        }?.id ?: 0
+                    }
+
+                    is ApiResult.Error -> {
+                        // If it already exists, refresh and reuse it.
+                        val refreshed = lib.departments()
+
+                        if (refreshed is ApiResult.Success) {
+                            val departments = refreshed.data
+
+                            _ui.update {
+                                it.copy(departments = departments)
+                            }
+
+                            finalDepartmentId = departments.firstOrNull {
+                                it.name.equals(departmentName, ignoreCase = true)
+                            }?.id ?: 0
+                        } else {
+                            _ui.update { it.copy(saving = false) }
+                            fail(result.message)
+                            return@launch
+                        }
+                    }
+                }
+
+                if (finalDepartmentId <= 0) {
+                    _ui.update { it.copy(saving = false) }
+                    fail("Could not find the saved department")
+                    return@launch
+                }
+            }
+
+            val body = mapOf(
+                "full_name" to name.trim(),
+                "phone" to phone.trim(),
+                "address" to address.trim(),
+                "department_id" to finalDepartmentId.takeIf { it > 0 }
+            )
+
+            when (val result = container.authRepository.updateProfile(body)) {
+                is ApiResult.Success -> {
+                    _ui.update {
+                        it.copy(
+                            saving = false,
+                            profile = result.data
+                        )
+                    }
+                    ok(str(R.string.profile_saved))
+                }
+
+                is ApiResult.Error -> {
+                    _ui.update {
+                        it.copy(
+                            saving = false,
+                            errors = result.errors ?: emptyMap()
+                        )
+                    }
+                    fail(result.message)
+                }
             }
         }
     }

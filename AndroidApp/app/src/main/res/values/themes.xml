@@ -2,6 +2,6 @@
 <resources>
     <style name="Theme.LibraryManagement" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:windowBackground">@color/ic_launcher_background</item>
+        <item name="android:windowBackground">#5341E6</item>
     </style>
 </resources>

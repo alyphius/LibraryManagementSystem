@@ -62,7 +62,10 @@ interface ApiService {
     @PUT("members/{id}") suspend fun updateMember(@Path("id") id: Int, @Body body: Map<String, Any?>): Response<ApiResponse<Member>>
     @DELETE("members/{id}") suspend fun deleteMember(@Path("id") id: Int): Response<ApiResponse<Any>>
     @GET("departments") suspend fun departments(): Response<ApiResponse<List<Department>>>
-
+    @POST("departments")
+    suspend fun createDepartment(
+        @Body body: Map<String, Any?>
+    ): Response<ApiResponse<List<Department>>>
     // ---- circulation
     @GET("borrowings") suspend fun borrowings(@QueryMap q: Map<String, String>): Response<ApiResponse<PageData<Borrowing>>>
     @POST("borrowings") suspend fun issueBook(@Body body: Map<String, Any?>): Response<ApiResponse<Borrowing>>

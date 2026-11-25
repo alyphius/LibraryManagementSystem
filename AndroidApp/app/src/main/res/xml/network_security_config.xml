@@ -13,7 +13,7 @@
         <domain includeSubdomains="false">127.0.0.1</domain>
 
         <!-- Windows computer for phones -->
-        <domain includeSubdomains="false">10.129.173.1</domain>
+        <domain includeSubdomains="false">10.129.172.139</domain>
     </domain-config>
 
 </network-security-config>

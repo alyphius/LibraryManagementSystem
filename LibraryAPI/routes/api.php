@@ -82,7 +82,13 @@ $router->add('GET', '/members/{id}', [MemberController::class, 'show'], true, $s
 $router->add('POST', '/members', [MemberController::class, 'store'], true, $staff);
 $router->add('PUT', '/members/{id}', [MemberController::class, 'update'], true, $staff);
 $router->add('DELETE', '/members/{id}', [MemberController::class, 'destroy'], true, $staff);
-$router->add('POST', '/departments', [MemberController::class, 'storeDepartment'], true, $staff);
+$router->add(
+    'POST',
+    '/departments',
+    [MemberController::class, 'storeDepartment'],
+    true,
+    ['admin', 'librarian', 'member']
+);
 
 $router->add('POST', '/borrowings', [BorrowingController::class, 'store'], true, $staff);
 $router->add('POST', '/returns', [ReturnController::class, 'store'], true, $staff);

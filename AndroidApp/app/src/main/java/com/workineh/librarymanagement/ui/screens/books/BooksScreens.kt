@@ -615,8 +615,8 @@ fun BookFormScreen(
                 .background(
                     Brush.verticalGradient(
                         listOf(
-                            Color(0xFF151D38),
-                            Color(0xFF17152F)
+                            Color(0xFFE5E7EF),
+                            Color(0xFFF9F9FA)
                         )
                     )
                 )
@@ -659,6 +659,17 @@ fun BookFormScreen(
                     }
                     var pubId by rememberSaveable {
                         mutableIntStateOf(b?.publisherId ?: 0)
+                    }
+                    var newPublisherName by rememberSaveable {
+                        mutableStateOf("")
+                    }
+
+                    var newAuthorName by rememberSaveable {
+                        mutableStateOf("")
+                    }
+
+                    var addOtherAuthor by rememberSaveable {
+                        mutableStateOf(false)
                     }
                     var authorIds by remember {
                         mutableStateOf(
@@ -716,18 +727,31 @@ fun BookFormScreen(
 
                         DropdownField(
                             stringResource(R.string.book_publisher),
-                            ui.publishers.map { it.id to it.name },
+                            ui.publishers.map { it.id to it.name } +
+                                    (-1 to "Other"),
                             pubId,
                             { pubId = it },
                             allowNone = true
                         )
+
+                        if (pubId == -1) {
+                            AppTextField(
+                                newPublisherName,
+                                { newPublisherName = it },
+                                "Enter new publisher name",
+                                icon = Icons.Filled.Business,
+                                error = ui.errors["publisher"]
+                            )
+                        }
 
                         OutlinedButton(
                             onClick = { pickAuthors = true },
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Icon(Icons.Filled.Person, null)
+
                             Spacer(Modifier.width(8.dp))
+
                             Text(
                                 ui.authors
                                     .filter { it.id in authorIds }
@@ -736,6 +760,16 @@ fun BookFormScreen(
                                         stringResource(R.string.pick_authors)
                                     },
                                 maxLines = 1
+                            )
+                        }
+
+                        if (addOtherAuthor) {
+                            AppTextField(
+                                newAuthorName,
+                                { newAuthorName = it },
+                                "Enter new author name",
+                                icon = Icons.Filled.PersonAdd,
+                                error = ui.errors["author"]
                             )
                         }
 
@@ -812,15 +846,18 @@ fun BookFormScreen(
                             {
                                 vm.save(
                                     BookFields(
-                                        title,
-                                        isbn,
-                                        year,
-                                        edition,
-                                        desc,
-                                        copies,
-                                        catId,
-                                        pubId,
-                                        authorIds
+                                        title = title,
+                                        isbn = isbn,
+                                        year = year,
+                                        edition = edition,
+                                        description = desc,
+                                        copies = copies,
+                                        categoryId = catId,
+                                        publisherId = pubId,
+                                        authorIds = authorIds,
+                                        newAuthorName = newAuthorName,
+                                        newPublisherName = newPublisherName,
+                                        addOtherAuthor = addOtherAuthor
                                     ),
                                     coverUri,
                                     fileUri
@@ -841,18 +878,21 @@ fun BookFormScreen(
                             },
                             text = {
                                 Column(
-                                    Modifier.verticalScroll(
-                                        rememberScrollState()
-                                    )
+                                    Modifier.verticalScroll(rememberScrollState())
                                 ) {
+
+                                    // Existing authors
                                     ui.authors.forEach { author ->
+
                                         Row(
                                             Modifier.fillMaxWidth(),
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
+
                                             Checkbox(
                                                 checked = author.id in authorIds,
                                                 onCheckedChange = { checked ->
+
                                                     authorIds =
                                                         if (checked) {
                                                             authorIds + author.id
@@ -861,8 +901,30 @@ fun BookFormScreen(
                                                         }
                                                 }
                                             )
+
                                             Text(author.name)
                                         }
+                                    }
+
+                                    HorizontalDivider()
+
+                                    // Other author option
+                                    Row(
+                                        Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+
+                                        Checkbox(
+                                            checked = addOtherAuthor,
+                                            onCheckedChange = {
+                                                addOtherAuthor = it
+                                            }
+                                        )
+
+                                        Text(
+                                            "Other - Add a new author",
+                                            fontWeight = FontWeight.Bold
+                                        )
                                     }
                                 }
                             },

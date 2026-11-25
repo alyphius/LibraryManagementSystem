@@ -109,6 +109,9 @@ fun ProfileScreen(container: AppContainer) {
                     var dept by rememberSaveable(p.id) {
                         mutableStateOf(p.departmentId ?: 0)
                     }
+                    var customDepartment by rememberSaveable(p.id) {
+                        mutableStateOf("")
+                    }
 
                     val isMember = p.role.equals(
                         "member",
@@ -165,11 +168,26 @@ fun ProfileScreen(container: AppContainer) {
 
                             DropdownField(
                                 stringResource(R.string.department),
-                                ui.departments.map { it.id to it.name },
+                                ui.departments.map { it.id to it.name } + (-1 to "Other"),
                                 dept,
-                                { dept = it },
+                                {
+                                    dept = it
+                                    if (it != -1) {
+                                        customDepartment = ""
+                                    }
+                                },
                                 allowNone = true
                             )
+
+                            if (dept == -1) {
+                                OutlinedTextField(
+                                    value = customDepartment,
+                                    onValueChange = { customDepartment = it },
+                                    label = { Text("Enter new department name") },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    singleLine = true
+                                )
+                            }
 
                             ProfilePhotoSection(
                                 uploading = ui.saving,
@@ -185,7 +203,15 @@ fun ProfileScreen(container: AppContainer) {
 
                         GradientButton(
                             stringResource(R.string.action_save),
-                            { vm.save(name, phone, address, dept) },
+                            {
+                                vm.save(
+                                    name,
+                                    phone,
+                                    address,
+                                    dept,
+                                    customDepartment
+                                )
+                            },
                             loading = ui.saving,
                             icon = Icons.Filled.Save
                         )

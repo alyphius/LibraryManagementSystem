@@ -49,7 +49,7 @@
     <string name="none">None</string>
 
     <!-- auth -->
-    <string name="login_title">Welcome!</string>
+    <string name="login_title">Welcome Back!</string>
     <string name="login_subtitle">Sign in to your library account</string>
     <string name="email">Email</string>
     <string name="password">Password</string>

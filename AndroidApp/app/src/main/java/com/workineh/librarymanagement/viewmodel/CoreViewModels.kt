@@ -300,10 +300,19 @@ class BookDetailViewModel(c: AppContainer, private val id: Int) : BaseVM(c) {
 }
 
 data class BookFields(
-    val title: String, val isbn: String, val year: String, val edition: String, val description: String,
-    val copies: String, val categoryId: Int, val publisherId: Int, val authorIds: Set<Int>,
+    val title: String,
+    val isbn: String,
+    val year: String,
+    val edition: String,
+    val description: String,
+    val copies: String,
+    val categoryId: Int,
+    val publisherId: Int,
+    val authorIds: Set<Int>,
+    val newAuthorName: String = "",
+    val newPublisherName: String = "",
+    val addOtherAuthor: Boolean = false
 )
-
 data class BookFormUi(
     val loading: Boolean = true, val saving: Boolean = false, val categories: List<Category> = emptyList(),
     val publishers: List<Publisher> = emptyList(), val authors: List<Author> = emptyList(), val book: Book? = null,
@@ -334,32 +343,174 @@ class BookFormViewModel(c: AppContainer, private val id: Int) : BaseVM(c) {
     }
 
     fun save(f: BookFields, coverUri: Uri?, fileUri: Uri?) {
+
         val errors = buildMap {
-            if (f.title.isBlank()) put("title", str(R.string.err_required))
-            if (!Validators.isbn(f.isbn)) put("isbn", str(R.string.err_isbn))
-            if (!Validators.year(f.year)) put("publication_year", str(R.string.err_year))
-            if ((f.copies.toIntOrNull() ?: 0) < 1) put("total_copies", str(R.string.err_copies))
-            if (f.categoryId == 0) put("category_id", str(R.string.err_required))
+            if (f.title.isBlank()) {
+                put("title", str(R.string.err_required))
+            }
+
+            if (!Validators.isbn(f.isbn)) {
+                put("isbn", str(R.string.err_isbn))
+            }
+
+            if (!Validators.year(f.year)) {
+                put("publication_year", str(R.string.err_year))
+            }
+
+            if ((f.copies.toIntOrNull() ?: 0) < 1) {
+                put("total_copies", str(R.string.err_copies))
+            }
+
+            if (f.categoryId == 0) {
+                put("category_id", str(R.string.err_required))
+            }
+
+            if (f.publisherId == -1 && f.newPublisherName.isBlank()) {
+                put("publisher", "Please enter a publisher name")
+            }
+
+            if (f.addOtherAuthor && f.newAuthorName.isBlank()) {
+                put("author", "Please enter an author name")
+            }
         }
-        if (errors.isNotEmpty()) { _ui.update { it.copy(errors = errors) }; return }
+
+        if (errors.isNotEmpty()) {
+            _ui.update { it.copy(errors = errors) }
+            return
+        }
+
         viewModelScope.launch {
-            _ui.update { it.copy(saving = true, errors = emptyMap()) }
+
+            _ui.update {
+                it.copy(saving = true, errors = emptyMap())
+            }
+
+            // 1. Create a new publisher when Other is selected.
+            var finalPublisherId: Int? = f.publisherId.takeIf { it > 0 }
+
+            if (f.publisherId == -1) {
+
+                when (
+                    val result = lib.savePublisher(
+                        0,
+                        mapOf("name" to f.newPublisherName.trim())
+                    )
+                ) {
+                    is ApiResult.Error -> {
+                        _ui.update {
+                            it.copy(saving = false)
+                        }
+                        fail(result.message)
+                        return@launch
+                    }
+
+                    is ApiResult.Success -> {
+                        finalPublisherId = result.data.id
+                    }
+                }
+            }
+
+            // 2. Create a new author when Other is selected.
+            val finalAuthorIds = f.authorIds.toMutableSet()
+
+            if (f.addOtherAuthor) {
+
+                when (
+                    val result = lib.saveAuthor(
+                        0,
+                        mapOf("name" to f.newAuthorName.trim())
+                    )
+                ) {
+                    is ApiResult.Error -> {
+                        _ui.update {
+                            it.copy(saving = false)
+                        }
+                        fail(result.message)
+                        return@launch
+                    }
+
+                    is ApiResult.Success -> {
+                        finalAuthorIds.add(result.data.id)
+                    }
+                }
+            }
+
+            // 3. Prepare the book information.
             val body = mapOf(
-                "title" to f.title.trim(), "isbn" to f.isbn.trim(), "publication_year" to f.year.trim(), "edition" to f.edition.trim(),
-                "description" to f.description.trim(), "total_copies" to f.copies.trim(), "category_id" to f.categoryId,
-                "publisher_id" to f.publisherId.takeIf { it > 0 }, "author_ids" to f.authorIds.toList(),
+                "title" to f.title.trim(),
+                "isbn" to f.isbn.trim(),
+                "publication_year" to f.year.trim(),
+                "edition" to f.edition.trim(),
+                "description" to f.description.trim(),
+                "total_copies" to f.copies.trim(),
+                "category_id" to f.categoryId,
+                "publisher_id" to finalPublisherId,
+                "author_ids" to finalAuthorIds.toList()
             )
-            when (val r = container.bookRepository.save(id, body)) {
-                is ApiResult.Error -> { _ui.update { it.copy(saving = false, errors = r.errors ?: emptyMap()) }; fail(r.message) }
+
+            // 4. Save the book.
+            when (val result = container.bookRepository.save(id, body)) {
+
+                is ApiResult.Error -> {
+                    _ui.update {
+                        it.copy(
+                            saving = false,
+                            errors = result.errors ?: emptyMap()
+                        )
+                    }
+
+                    fail(result.message)
+                }
+
                 is ApiResult.Success -> {
-                    val bookId = r.data.id
+
+                    val bookId = result.data.id
                     var problem: String? = null
-                    coverUri?.let { u -> uriToPart(container.context, u)?.let { p ->
-                        (container.bookRepository.uploadCover(bookId, p) as? ApiResult.Error)?.let { e -> problem = e.message } } }
-                    fileUri?.let { u -> uriToPart(container.context, u)?.let { p ->
-                        (container.bookRepository.uploadFile(bookId, p) as? ApiResult.Error)?.let { e -> problem = e.message } } }
-                    _ui.update { it.copy(saving = false, saved = true) }
-                    if (problem != null) fail(str(R.string.book_saved) + ": " + problem) else ok(str(R.string.book_saved))
+
+                    // 5. Upload cover.
+                    coverUri?.let { uri ->
+
+                        uriToPart(container.context, uri)?.let { part ->
+
+                            (
+                                    container.bookRepository.uploadCover(
+                                        bookId,
+                                        part
+                                    ) as? ApiResult.Error
+                                    )?.let { error ->
+                                    problem = error.message
+                                }
+                        }
+                    }
+
+                    // 6. Upload book file.
+                    fileUri?.let { uri ->
+
+                        uriToPart(container.context, uri)?.let { part ->
+
+                            (
+                                    container.bookRepository.uploadFile(
+                                        bookId,
+                                        part
+                                    ) as? ApiResult.Error
+                                    )?.let { error ->
+                                    problem = error.message
+                                }
+                        }
+                    }
+
+                    _ui.update {
+                        it.copy(
+                            saving = false,
+                            saved = true
+                        )
+                    }
+
+                    if (problem != null) {
+                        fail(str(R.string.book_saved) + ": " + problem)
+                    } else {
+                        ok(str(R.string.book_saved))
+                    }
                 }
             }
         }
