@@ -612,14 +612,7 @@ fun BookFormScreen(
             Modifier
                 .fillMaxSize()
                 .padding(pad)
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            Color(0xFFE5E7EF),
-                            Color(0xFFF9F9FA)
-                        )
-                    )
-                )
+                .background(MaterialTheme.colorScheme.background)
         ) {
             when {
                 ui.loading -> LoadingBox()

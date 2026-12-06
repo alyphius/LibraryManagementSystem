@@ -19,7 +19,7 @@ val localProps = Properties().apply {
 
 val apiBaseUrl: String =
     localProps.getProperty("LMS_BASE_URL")
-        ?: "http://10.129.173.1/LibraryAPI/"
+        ?: "http://10.129.174.168/LibraryAPI/"
 
 android {
     namespace = "com.workineh.librarymanagement"
